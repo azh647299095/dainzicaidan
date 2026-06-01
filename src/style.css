@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== 默认主题（柔光粉） ========== */
+:root {
+  --color-primary: #FF6B9D;
+  --color-primary-light: #FF9EC4;
+  --color-primary-dark: #E85A8A;
+  --color-bg-page: #FFF5F7;
+  --color-bg-card: #FFFFFF;
+  --color-text-primary: #2D2D2D;
+  --color-text-secondary: #888888;
+  --color-text-muted: #BBBBBB;
+  --color-bubble-him: #4A90D9;
+  --color-bubble-her: #FF6B9D;
+  --font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-family-title: 'Noto Serif SC', serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-float: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* ========== 暗色主题 ========== */
+html.dark {
+  --color-primary: #FF8DB3;
+  --color-primary-light: #FFB0CC;
+  --color-primary-dark: #E56A94;
+  --color-bg-page: #1A1A2E;
+  --color-bg-card: #252540;
+  --color-text-primary: #F0E6EF;
+  --color-text-secondary: #B8B0C0;
+  --color-text-muted: #7A7290;
+  --color-bubble-him: #5BA0E8;
+  --color-bubble-her: #FF8DB3;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-float: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ========== 全局基础样式 ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#app {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  position: relative;
+  background: var(--color-bg-page);
+  transition: background-color 0.3s ease;
+}
+
+/* ========== 滚动条美化 ========== */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-muted);
+  border-radius: 2px;
+}
+
+/* ========== 工具类 ========== */
+.bg-page { background-color: var(--color-bg-page); }
+.bg-card { background-color: var(--color-bg-card); }
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+
+/* 安全区适配 */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* 淡入动画序列 */
+.stagger-enter {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.stagger-enter-active {
+  transition: all 0.35s ease-out;
+}
+.stagger-enter-to {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 骨架屏闪烁动画 */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-bg-card) 25%, #e8e8e8 50%, var(--color-bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* 自定义按钮样式 */
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-family);
+}
+.btn-primary:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
